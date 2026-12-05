@@ -11,6 +11,7 @@ import { closestStreamPath } from './west-bank';
 import { townFenceRuns } from './town-fences';
 import { makeTerrainScenery } from './terrain-scenery';
 
+const PROP_SCALE = 0.5;
 const smooth = THREE.MathUtils.smoothstep;
 const mix = THREE.MathUtils.lerp;
 const hillLedges = [
@@ -38,7 +39,8 @@ function rockyLedges(blockers, heightAt, plannedHill, clearGround, blockerFor, {
     [13.62, 5.72, 1.62, .93, .80, .47, 53],
     [14.93, 5.93, 1.40, 1.03, 1.17, -.41, 84],
   ];
-  for (const [x, z, width, depth, height, angle, seed] of profiles) {
+  for (const [x, z, rawW, rawD, rawH, angle, seed] of profiles) {
+    const width = rawW * PROP_SCALE, depth = rawD * PROP_SCALE, height = rawH * PROP_SCALE;
     const radius = Math.min(width, depth) * .86;
     if (clearGround(x, z, radius)) continue;
     blockers.push({ x, z, radius });
@@ -54,18 +56,22 @@ function rockyLedges(blockers, heightAt, plannedHill, clearGround, blockerFor, {
 function riversidePlants(group, random, heightAt, { riverX, riverWidth }) {
   for (const [z, side] of [[-15.2, -1], [-12.9, 1], [-9.82, -1], [-7.43, 1], [-5.57, 1], [-3.14, -1],
     [1.41, 1], [4.87, -1], [7.46, 1], [10.91, -1], [15.5, 1]]) {
-    const x = riverX(z) + side * (riverWidth(z) + .47);
-    for (let i = 0; i < 7; i++) {
-      const px = x + (random() - .5) * .52, pz = z + (random() - .5) * .86;
-      group.add(...makeReed(px, heightAt(px, pz), pz, i % 2 === 0, random));
+    const x = riverX(z) + side * (riverWidth(z) + .35);
+    for (let i = 0; i < 9; i++) {
+      const px = x + (random() - .5) * .45, pz = z + (random() - .5) * .75;
+      const parts = makeReed(px, heightAt(px, pz), pz, i % 2 === 0, random);
+      for (const p of parts) p.scale.multiplyScalar(0.65);
+      group.add(...parts);
     }
   }
   for (const [x, z, palette] of [[-10.1, -7.2, 3], [-10.6, -4.2, 0], [-7.98, 5.9, 1],
     [-6.96, 9.4, 2], [-16.28, 2.8, 0], [-17.6, -1.53, 1], [9.25, -7.85, 1],
     [11.23, 4.54, 0], [10.14, 10.9, 2], [-2.9, -13.3, 3], [-7.2, 14.88, 0]]) {
-    for (let i = 0; i < 13; i++) {
-      const px = x + (random() - .5) * 1.24, pz = z + (random() - .5) * 1.01;
-      group.add(...makeWildflower(px, heightAt(px, pz), pz, i % 5 ? palette : 0, random));
+    for (let i = 0; i < 15; i++) {
+      const px = x + (random() - .5) * 1.0, pz = z + (random() - .5) * 0.85;
+      const parts = makeWildflower(px, heightAt(px, pz), pz, i % 5 ? palette : 0, random);
+      for (const p of parts) p.scale.multiplyScalar(0.65);
+      group.add(...parts);
     }
   }
 }
@@ -76,25 +82,29 @@ function vegetationAndStones(blockers, heightAt, plannedHill, clearGround, block
   const random = seeded(321);
   const treePositions = [];
   const overlapsPath = (x, z, margin) => plannedHill &&
-    ((closestHillRoad(x, z)?.distance ?? Infinity) < .99 + margin ||
-      (closestStreamPath(x, z)?.distance ?? Infinity) < .51 + margin);
-  function plant(kind, x, z, size) {
-    if (inland(x, z) < 2.1) return;
+    ((closestHillRoad(x, z)?.distance ?? Infinity) < .75 + margin ||
+      (closestStreamPath(x, z)?.distance ?? Infinity) < .40 + margin);
+
+  function plant(kind, x, z, rawSize) {
+    const size = rawSize * PROP_SCALE;
+    if (inland(x, z) < 1.6) return;
     const yaw = random() * Math.PI * 2;
-    if (overlapsPath(x, z, .14 + size * .17)) return;
-    if (hillLedges.some(([px, pz, width]) => Math.hypot(x - px, z - pz) < width)) return;
+    if (overlapsPath(x, z, .10 + size * .17)) return;
+    if (hillLedges.some(([px, pz, width]) => Math.hypot(x - px, z - pz) < width * PROP_SCALE)) return;
     treePositions.push([x, z]);
     if (clearGround(x, z, .19 * size)) return;
     const item = makeTree(kind, size, yaw);
-    item.position.set(x, heightAt(x, z) - .015, z);
+    item.position.set(x, heightAt(x, z) - .01, z);
     group.add(item);
-    if (size >= .68 && kind !== 'bush' && kind !== 'fern') {
+    if (rawSize >= .68 && kind !== 'bush' && kind !== 'fern') {
       const blocker = { x, z, radius: .19 * size };
       blockers.push(blocker);
       blockerFor?.set(item, blocker);
     }
   }
-  function rock(x, z, size) {
+
+  function rock(x, z, rawSize) {
+    const size = rawSize * PROP_SCALE;
     if (inland(x, z) < -.35) return;
     const mesh = makeRock(size, random);
     mesh.position.set(x, heightAt(x, z) + size * .075, z);
@@ -103,44 +113,47 @@ function vegetationAndStones(blockers, heightAt, plannedHill, clearGround, block
       return;
     }
     group.add(mesh);
-    if (size >= .47) {
+    if (rawSize >= .47) {
       const blocker = { x, z, radius: size * .75 };
       blockers.push(blocker);
       blockerFor?.set(mesh, blocker);
     }
   }
+
+  // Tăng nhẹ mật độ rừng ở chân đồi để tạo mảng tối chiều sâu như SimCity
   const clusters = [
-    [-19.5, -17.6, 6.8, 4.6, 11, ['pine', 'spruce', 'golden']],
-    [-17.0, -4.6, 3.7, 4.1, 8, ['oak', 'birch', 'broadleaf']],
-    [-19.4, 7.9, 4.8, 4.2, 9, ['spruce', 'umbrella', 'pine']],
-    [5.2, -17.2, 6.5, 3.6, 9, ['pine', 'spruce', 'golden']],
-    [17.8, -12.8, 5.9, 4.6, 13, ['pine', 'spruce', 'broadleaf']],
-    [19.0, 2.6, 4.6, 5.1, 10, ['oak', 'pine', 'amber', 'birch']],
-    [10.8, 15.0, 6.9, 4.6, 10, ['umbrella', 'golden', 'oak', 'spruce']],
-    [-5.8, 17.4, 4.8, 3.4, 7, ['oak', 'amber', 'birch']],
+    [-19.5, -17.6, 6.8, 4.6, 18, ['pine', 'spruce', 'golden']],
+    [-17.0, -4.6, 3.7, 4.1, 13, ['oak', 'birch', 'broadleaf']],
+    [-19.4, 7.9, 4.8, 4.2, 14, ['spruce', 'umbrella', 'pine']],
+    [5.2, -17.2, 6.5, 3.6, 14, ['pine', 'spruce', 'golden']],
+    [17.8, -12.8, 5.9, 4.6, 20, ['pine', 'spruce', 'broadleaf']],
+    [19.0, 2.6, 4.6, 5.1, 16, ['oak', 'pine', 'amber', 'birch']],
+    [10.8, 15.0, 6.9, 4.6, 15, ['umbrella', 'golden', 'oak', 'spruce']],
+    [-5.8, 17.4, 4.8, 3.4, 11, ['oak', 'amber', 'birch']],
   ];
   for (const [cx, cz, width, depth, count, kinds] of clusters) {
     for (let n = 0, planted = 0; n < count * 4 && planted < count; n++) {
       const a = random() * Math.PI * 2, d = Math.sqrt(random());
       const x = cx + Math.cos(a) * width * d, z = cz + Math.sin(a) * depth * d;
-      if (riverOffset(x, z) < 1.03 || inland(x, z) < 2.1 ||
-        treePositions.some(([px, pz]) => Math.hypot(px - x, pz - z) < 1.19)) continue;
-      plant(kinds[Math.floor(random() * kinds.length)], x, z, .74 + random() * .67);
+      if (riverOffset(x, z) < .85 || inland(x, z) < 1.8 ||
+        treePositions.some(([px, pz]) => Math.hypot(px - x, pz - z) < .65)) continue;
+      plant(kinds[Math.floor(random() * kinds.length)], x, z, .72 + random() * .72);
       planted++;
     }
   }
+
   for (const [kind, x, z, size] of [
     ['broadleaf', -7.7, -7.0, .98], ['birch', -9.7, 1.4, .84], ['amber', -7.15, 10.75, .93],
     ['umbrella', 10.4, 4.6, 1.03], ['broadleaf', 8.0, -10.5, .79], ['golden', -4.8, -13.3, .92],
   ]) plant(kind, x, z, size);
 
-  for (let i = 0; i < 138; i++) {
+  for (let i = 0; i < 150; i++) {
     const z = -24 + random() * 49;
     const side = i % 2 ? 1 : -1;
-    const near = i < 93;
-    const x = riverX(z) + side * (riverWidth(z) + (near ? -.21 + random() * 1.15 : 2.1 + random() * 9));
+    const near = i < 100;
+    const x = riverX(z) + side * (riverWidth(z) + (near ? -.15 + random() * .95 : 1.8 + random() * 9));
     if (near || random() < .35) rock(x, z, .10 + random() ** 2 * (near ? .53 : .82));
-    if (i % 9 === 0 && riverOffset(x, z) > .38) plant(i % 18 ? 'fern' : 'bush', x, z, .39 + random() * .41);
+    if (i % 8 === 0 && riverOffset(x, z) > .32) plant(i % 16 ? 'fern' : 'bush', x, z, .42 + random() * .42);
   }
   for (const [x, z, size] of [[-17.6, -9.65, 1.22], [-17.08, -9.14, .65], [-8.48, 6.58, .76],
     [12.65, -15.1, 1.13], [14.61, -15.78, .72], [15.7, -12.9, .86], [14.9, 11.24, .86]]) {
@@ -157,15 +170,16 @@ function vegetationAndStones(blockers, heightAt, plannedHill, clearGround, block
   }
   riversidePlants(group, random, heightAt, layout);
 
-  for (let clump = 0; clump < 140; clump++) {
+  for (let clump = 0; clump < 150; clump++) {
     const z = -21 + random() * 43;
-    const x = clump < 84 ? riverX(z) + (clump % 2 ? 1 : -1) * (riverWidth(z) + .53 + random() * 2.6) :
+    const x = clump < 90 ? riverX(z) + (clump % 2 ? 1 : -1) * (riverWidth(z) + .45 + random() * 2.4) :
       -8.2 + random() * 26;
-    if (riverOffset(x, z) < .27 || inland(x, z) < 2.6) continue;
+    if (riverOffset(x, z) < .24 || inland(x, z) < 2.2) continue;
     const shade = random();
     for (let blade = 0; blade < 3; blade++) {
-      const gx = x + (random() - .5) * .45, gz = z + (random() - .5) * .45;
+      const gx = x + (random() - .5) * .35, gz = z + (random() - .5) * .35;
       const mesh = makeGrassBlade(gx, heightAt(gx, gz), gz, shade, random);
+      mesh.scale.multiplyScalar(0.6);
       if (!overlapsPath(gx, gz, 0)) group.add(mesh);
       else mesh.geometry.dispose();
     }
@@ -173,7 +187,9 @@ function vegetationAndStones(blockers, heightAt, plannedHill, clearGround, block
 
   for (const [x, z, heading, length] of [[-7.8, 6.8, .67, 1.29], [-16.6, -3.6, 1.92, 1.11], [13.6, 8.2, .76, 1.24]]) {
     if (inland(x, z) < 1.3) continue;
-    group.add(makeFallenLog(x, heightAt(x, z), z, heading, length));
+    const log = makeFallenLog(x, heightAt(x, z), z, heading, length * PROP_SCALE);
+    log.scale.multiplyScalar(PROP_SCALE);
+    group.add(log);
   }
   for (const [kind, x, z, size] of [
     ['pine', -32.3, 10.5, 1.10], ['spruce', -34.1, 9.1, .90],
@@ -203,13 +219,13 @@ function hillTrail(surfaceY) {
     const t = step / steps;
     const { x, z } = trail.getPointAt(t);
     const direction = trail.getTangentAt(t);
-    const width = (.48 + .052 * Math.sin(step * .49)) *
+    const width = (.36 + .04 * Math.sin(step * .49)) *
       mix(.46, 1, smooth(t, 0, .17) * (1 - smooth(t, .86, 1)));
     const opacity = smooth(t, 0, .15) * (1 - smooth(t, .88, 1));
     for (const [index, offset] of bands.entries()) {
       const px = x + direction.z * width * offset;
       const pz = z - direction.x * width * offset;
-      positions.push(px, surfaceY(px, pz) + .032, pz);
+      positions.push(px, surfaceY(px, pz) + .028, pz);
       const tint = .98 + .05 * Math.sin(step * .39 + offset);
       colors.push(soil.r * tint, soil.g * tint, soil.b * tint, (1 - Math.abs(offset) ** 3) * opacity);
       if (step && index) {
@@ -231,13 +247,15 @@ function hillDetails(surfaceY, plannedHill, blockers) {
   fences.name = 'Hàng rào an toàn';
   if (plannedHill) {
     for (const run of townFenceRuns(surfaceY, blockers)) {
-      fences.add(makeFence(run));
+      const fence = makeFence(run);
+      fence.scale.y = 0.65;
+      fences.add(fence);
       for (const [index, post] of run.entries()) {
-        blockers.push({ x: post.x, z: post.z, radius: .12, kind: 'fence' });
+        blockers.push({ x: post.x, z: post.z, radius: .08, kind: 'fence' });
         if (!index) continue;
         const start = run[index - 1];
         for (const step of [.25, .50, .75]) {
-          blockers.push({ x: mix(start.x, post.x, step), z: mix(start.z, post.z, step), radius: .12, kind: 'fence' });
+          blockers.push({ x: mix(start.x, post.x, step), z: mix(start.z, post.z, step), radius: .08, kind: 'fence' });
         }
       }
     }
@@ -247,7 +265,11 @@ function hillDetails(surfaceY, plannedHill, blockers) {
       [[-3.75, -1.45], [-3.88, -.12], [-3.54, 1.42], [-2.72, 2.53], [-1.66, 3.25], [-.63, 3.52]],
       [[.73, 3.50], [1.97, 3.20], [3.16, 2.68]],
     ];
-    for (const line of fenceLines) fences.add(makeFence(line.map(hillPoint).map(({ x, z }) => ({ x, y: surfaceY(x, z), z }))));
+    for (const line of fenceLines) {
+      const fence = makeFence(line.map(hillPoint).map(({ x, z }) => ({ x, y: surfaceY(x, z), z })));
+      fence.scale.y = 0.65;
+      fences.add(fence);
+    }
   }
   group.add(fences);
   return group;

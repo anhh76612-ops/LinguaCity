@@ -123,6 +123,106 @@ export function terrainHeight(x, z, plannedHill = false) {
   return path ? mix(graded, path.height - .04, 1 - smooth(path.distance, .73, 1.18)) : graded;
 }
 
+// ── Custom Slope-Based Terrain Shader (Cỏ trên đỉnh, Vách đá nứt dọc trên sườn dốc) ──
+function createTerrainMaterial() {
+  const material = new THREE.MeshStandardMaterial({
+    vertexColors: true,
+    roughness: 0.94,
+    metalness: 0.02,
+  });
+
+  material.onBeforeCompile = shader => {
+    shader.vertexShader = shader.vertexShader
+      .replace(
+        '#include <common>',
+        `#include <common>
+         varying vec3 vTerrainWorldPos;
+         varying vec3 vTerrainWorldNormal;`
+      )
+      .replace(
+        '#include <worldpos_vertex>',
+        `#include <worldpos_vertex>
+         vec4 terrainWp = vec4(transformed, 1.0);
+         #ifdef USE_INSTANCING
+           terrainWp = instanceMatrix * terrainWp;
+         #endif
+         terrainWp = modelMatrix * terrainWp;
+         vTerrainWorldPos = terrainWp.xyz;
+         vTerrainWorldNormal = normalize(mat3(modelMatrix) * objectNormal);`
+      );
+
+    shader.fragmentShader = shader.fragmentShader
+      .replace(
+        '#include <common>',
+        `#include <common>
+         varying vec3 vTerrainWorldPos;
+         varying vec3 vTerrainWorldNormal;
+
+         float terrainHash(vec2 p) {
+           return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+         }
+
+         float terrainNoise(vec2 p) {
+           vec2 i = floor(p);
+           vec2 f = fract(p);
+           vec2 u = f * f * (3.0 - 2.0 * f);
+           return mix(
+             mix(terrainHash(i + vec2(0.0, 0.0)), terrainHash(i + vec2(1.0, 0.0)), u.x),
+             mix(terrainHash(i + vec2(0.0, 1.0)), terrainHash(i + vec2(1.0, 1.0)), u.x),
+             u.y
+           );
+         }`
+      )
+      .replace(
+        '#include <color_fragment>',
+        `#include <color_fragment>
+         vec3 nWorld = normalize(vTerrainWorldNormal);
+         // Tái tính toán pháp tuyến sắc nét theo từng mặt tam giác kết hợp đỉnh để vách gò nổi khối rõ
+         vec3 fdx = dFdx(vTerrainWorldPos);
+         vec3 fdy = dFdy(vTerrainWorldPos);
+         vec3 faceNormal = normalize(cross(fdx, fdy));
+         float upDot = clamp(mix(nWorld.y, faceNormal.y, 0.45), 0.0, 1.0);
+         float slopeAngle = 1.0 - upDot;
+
+         // Vân bề mặt cỏ và đá theo tọa độ thế giới
+         float nMacro = terrainNoise(vTerrainWorldPos.xz * 0.22);
+         float nMicro = terrainNoise(vTerrainWorldPos.xz * 1.45);
+         // Khe nứt dọc trên vách đá (giống gò đất Cities: Skylines)
+         float verticalCrack = terrainNoise(vec2((vTerrainWorldPos.x + vTerrainWorldPos.z) * 2.4, vTerrainWorldPos.y * 0.55));
+         float strataLayer = sin(vTerrainWorldPos.y * 6.5 + nMacro * 2.5) * 0.5 + 0.5;
+
+         // 1. Thảm cỏ trên mặt phẳng & đỉnh gò (tươi ở chỗ cao, đậm ở vùng trũng)
+         vec3 lushTopGrass = mix(vec3(0.45, 0.58, 0.31), vec3(0.56, 0.65, 0.36), nMacro);
+         lushTopGrass = mix(lushTopGrass, vec3(0.37, 0.50, 0.27), (1.0 - nMicro) * 0.28);
+
+         // 2. Viền đất nâu chuyển tiếp ngay mép đỉnh gò (rim soil)
+         vec3 rimSoil = mix(vec3(0.50, 0.41, 0.29), vec3(0.41, 0.34, 0.24), nMicro);
+
+         // 3. Vách đá / đất dốc xám nâu có gân nứt dọc
+         vec3 cliffBase = mix(vec3(0.39, 0.42, 0.43), vec3(0.51, 0.49, 0.45), strataLayer * 0.65 + nMacro * 0.35);
+         float crackShadow = smoothstep(0.35, 0.78, verticalCrack);
+         cliffBase = mix(cliffBase * 0.72, cliffBase * 1.12, crackShadow);
+
+         // Ngưỡng chuyển tiếp: phẳng -> mép đất -> vách đá dựng đứng
+         float soilEdgeMask = smoothstep(0.08, 0.20, slopeAngle) * (1.0 - smoothstep(0.24, 0.40, slopeAngle));
+         float cliffMask = smoothstep(0.18, 0.36, slopeAngle);
+
+         // Giữ màu cát bờ biển / lòng suối nguyên bản ở vùng thấp sát nước
+         float aboveWaterMask = smoothstep(-1.42, -0.85, vTerrainWorldPos.y);
+         vec3 baseGround = mix(diffuseColor.rgb, lushTopGrass, 0.42 * (1.0 - cliffMask) * aboveWaterMask);
+         baseGround = mix(baseGround, rimSoil, soilEdgeMask * 0.72 * aboveWaterMask);
+         baseGround = mix(baseGround, cliffBase, cliffMask * 0.88 * aboveWaterMask);
+
+         // Thêm độ nhám hạt mịn để mặt đất không bị trơn bóng như nhựa
+         baseGround *= (0.94 + 0.11 * nMicro);
+         diffuseColor.rgb = baseGround;`
+      );
+  };
+
+  material.customProgramCacheKey = () => 'linguacity-slope-terrain-v1';
+  return material;
+}
+
 function landscapeMesh(heightAt, plannedHill, groundPalette) {
   const cross = [0, .40, .73, .94, 1, 1.16, 1.37, 1.62, 1.95, 2.35, 2.83, 3.36, 3.95];
   for (let d = 4.65; d < 80; d += .70) {
@@ -131,10 +231,11 @@ function landscapeMesh(heightAt, plannedHill, groundPalette) {
   }
   const section = [...cross.slice(1).reverse().map(d => -d), ...cross];
   const pos = [], colors = [], indices = [];
-  const olive = new THREE.Color('#a4ad68'), warm = new THREE.Color('#c0b878');
-  const green = new THREE.Color('#6d9455'), shade = new THREE.Color('#708e5c');
-  const sand = new THREE.Color('#c0a878'), below = new THREE.Color('#6b8e6a');
-  const shore = new THREE.Color('#d0be90'), ridge = new THREE.Color('#908880'), ridgeLight = new THREE.Color('#b8ac98');
+  const olive = new THREE.Color('#8ea058'), warm = new THREE.Color('#b5ae6e');
+  const green = new THREE.Color('#5d8648'), shade = new THREE.Color('#5e7d4c');
+  const sand = new THREE.Color('#bba070'), below = new THREE.Color('#58785a');
+  const wetShore = new THREE.Color('#8f7a54'), shore = new THREE.Color('#d2c092');
+  const ridge = new THREE.Color('#7a7874'), ridgeLight = new THREE.Color('#aba496');
   const color = new THREE.Color();
   const rows = plannedHill ? [...riverRows, ...Array.from({ length: 25 }, (_, i) => -15.25 + i * .5)].sort((a, b) => a - b) : riverRows;
   for (const [row, z] of rows.entries()) {
@@ -146,24 +247,31 @@ function landscapeMesh(heightAt, plannedHill, groundPalette) {
       const edge = riverOffset(x, z);
       const fromShore = inland(x, z);
       const waves = Math.sin(x * .38 + z * .27) * Math.cos(z * .23 - x * .12);
-      color.copy(olive).lerp(warm, .27 + .18 * waves);
-      color.lerp(green, smooth(y, .25, 4.3) * .75);
-      color.lerp(shade, terraceWeight(x, z) * .23);
-      color.lerp(warm, hillWeight(x, z, plannedHill) * (.24 + .08 * waves));
-      color.lerp(shade, smooth(y, 1.4, 3.6) * (Math.sin(x * .46 - z * .34) * .17 + .19));
-      color.lerp(green, (1 - smooth(edge, 1.05, 5.7)) * (.16 + .12 * waves));
-      color.lerp(warm, smooth(Math.sin(x * .41 + z * .23) * Math.sin(z * .32 - x * .19), .40, .85) * .19);
-      if (edge >= 0) color.lerp(sand, (1 - smooth(edge, .18, .91)) * .88);
-      else color.copy(below);
-      color.lerp(ridge, smooth(ridgeHeight(x, z), 1.35, 4.18) * .91);
+      color.copy(olive).lerp(warm, .24 + .18 * waves);
+      color.lerp(green, smooth(y, .25, 4.3) * .78);
+      color.lerp(shade, terraceWeight(x, z) * .25);
+      color.lerp(warm, hillWeight(x, z, plannedHill) * (.20 + .08 * waves));
+      color.lerp(shade, smooth(y, 1.4, 3.6) * (Math.sin(x * .46 - z * .34) * .18 + .20));
+      color.lerp(green, (1 - smooth(edge, 1.05, 5.7)) * (.22 + .12 * waves));
+      color.lerp(warm, smooth(Math.sin(x * .41 + z * .23) * Math.sin(z * .32 - x * .19), .40, .85) * .16);
+      if (edge >= 0) {
+        color.lerp(sand, (1 - smooth(edge, .28, 1.05)) * .86);
+        color.lerp(wetShore, (1 - smooth(edge, .0, .38)) * .75);
+      } else {
+        color.copy(below);
+      }
+      color.lerp(ridge, smooth(ridgeHeight(x, z), 1.35, 4.18) * .88);
       if (plannedHill && Math.abs(x - hill.x) < 9 && Math.abs(z - hill.z) < 9) {
         const radius = hillRadius(x, z);
         const face = smooth(radius, .64, .67) * (1 - smooth(radius, .735, .78)) * cliffWeight(x, z);
         const stoneBand = ridge.clone().lerp(ridgeLight, .42 + Math.sin(y * 13 + waves) * .2);
         color.lerp(stoneBand, face * .94);
       }
-      color.lerp(ridgeLight, smooth(y, 7.4, 11.1) * .62);
-      if (fromShore < 4.2) color.lerp(shore, (1 - smooth(fromShore, 1.25, 4.2)) * .92);
+      color.lerp(ridgeLight, smooth(y, 7.4, 11.1) * .58);
+      if (fromShore < 4.4) {
+        color.lerp(shore, (1 - smooth(fromShore, 1.15, 4.4)) * .92);
+        color.lerp(wetShore, (1 - smooth(fromShore, -.1, .85)) * .68);
+      }
       pos.push(x, y, z);
       colors.push(color.r, color.g, color.b);
       if (row && col) {
@@ -175,7 +283,7 @@ function landscapeMesh(heightAt, plannedHill, groundPalette) {
   }
   const geometry = meshGeometry(pos, colors, indices);
   if (groundPalette === 'earth') colorEarthGround(geometry, riverOffset, inland);
-  const mesh = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .96 }));
+  const mesh = new THREE.Mesh(geometry, createTerrainMaterial());
   mesh.receiveShadow = true;
   return { mesh, vertexColumns: section.length, surfaceY: surfaceSampler(geometry.attributes.position, section.length, heightAt) };
 }
@@ -215,9 +323,9 @@ function surfaceSampler(positions, columns, heightAt) {
 function waterMesh() {
   const cross = [-1.17, -1, -.84, -.58, 0, .58, .84, 1, 1.17];
   const pos = [], colors = [], indices = [];
-  const shallow = new THREE.Color('#82b5b2'), deep = new THREE.Color('#549aa7');
-  const estuary = new THREE.Color('#75aaaf');
-  const fallingWater = new THREE.Color('#c2ded8');
+  const shallow = new THREE.Color('#86bcb8'), deep = new THREE.Color('#4d94a3');
+  const estuary = new THREE.Color('#70a8ae');
+  const fallingWater = new THREE.Color('#cce6e0');
   const color = new THREE.Color();
   for (const [row, z] of waterRows.entries()) {
     for (const [col, offset] of cross.entries()) {
@@ -241,7 +349,7 @@ function waterMesh() {
     }
   }
   const mesh = new THREE.Mesh(meshGeometry(pos, colors, indices, 4),
-    new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .73, transparent: true, depthWrite: false }));
+    new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .65, transparent: true, depthWrite: false }));
   mesh.receiveShadow = true;
   mesh.renderOrder = 1;
   return mesh;
@@ -250,14 +358,14 @@ function waterMesh() {
 function coastMesh() {
   const bands = [-.66, -.18, .18, .52, .90, 1.34, 2, 3.1, 4.8, 7.4, 12, 22, 46, 81];
   const positions = [], colors = [], indices = [];
-  const deep = new THREE.Color('#538b9f'), shallow = new THREE.Color('#90bfba'), wash = new THREE.Color('#c4d4bf');
+  const deep = new THREE.Color('#4a8398'), shallow = new THREE.Color('#8ec0bc'), wash = new THREE.Color('#dce8dc');
   const tint = new THREE.Color();
   for (let row = 0; row <= 248; row++) {
     const x = (row - 124) * .62;
     for (const [col, distance] of bands.entries()) {
       const z = coastZ(x) + distance;
       tint.copy(shallow).lerp(deep, smooth(distance, .45, 8.9));
-      const swash = (1 - smooth(Math.abs(distance - .55), .11, .73)) * (.20 + .12 * Math.sin(x * .42));
+      const swash = (1 - smooth(Math.abs(distance - .48), .08, .65)) * (.32 + .16 * Math.sin(x * .42));
       tint.lerp(wash, swash);
       tint.multiplyScalar(.98 + .026 * Math.sin(x * .46 + distance * .64));
       positions.push(x, seaLevel - .012, z);
@@ -269,7 +377,7 @@ function coastMesh() {
     }
   }
   const mesh = new THREE.Mesh(meshGeometry(positions, colors, indices),
-    new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .70 }));
+    new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .62 }));
   mesh.receiveShadow = true;
   return mesh;
 }

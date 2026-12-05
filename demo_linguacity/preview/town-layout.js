@@ -11,6 +11,8 @@ import { park } from './models/park';
 import { busStation } from './models/bus-station';
 import { terrainClearance } from './terrain';
 
+const BUILDING_SCALE = 0.5;
+
 const models = [
   ['Nhà thị trưởng', 1.2, -2.55, 1, () => makeHouse(2.8, 1, '#c28b59').group],
   ['Nhà hai tầng', 3.70, -2.58, .87, () => makeVilla(3)],
@@ -36,7 +38,10 @@ const models = [
 ];
 
 export function townBuildingClearance(x, z, radius) {
-  return models.some(([, mx, mz]) => Math.abs(mx - x) < 1.22 + radius && Math.abs(mz - z) < 1.06 + radius);
+  return models.some(([, mx, mz]) =>
+    Math.abs(mx - x) < 1.22 * BUILDING_SCALE + radius &&
+    Math.abs(mz - z) < 1.06 * BUILDING_SCALE + radius
+  );
 }
 
 export function makeTown(surfaceY, pathClearance) {
@@ -46,16 +51,16 @@ export function makeTown(surfaceY, pathClearance) {
   const paths = new THREE.MeshStandardMaterial({ color: '#bc9e6e', roughness: 1, side: THREE.DoubleSide });
   for (const [name, x, z, scale, create, rotation = 0, connection] of models) {
     const model = create();
-    model.scale.setScalar(scale);
+    model.scale.setScalar(scale * BUILDING_SCALE);
     model.rotation.y = rotation;
     model.position.set(x, 0, z);
     const { min, max } = new THREE.Box3().setFromObject(model, true);
     const samples = [0, .5, 1].flatMap(u => [0, .5, 1].map(v => surfaceY(
       THREE.MathUtils.lerp(min.x, max.x, u), THREE.MathUtils.lerp(min.z, max.z, v))));
-    const low = Math.min(...samples), high = Math.max(...samples), floor = high + .018;
+    const low = Math.min(...samples), high = Math.max(...samples), floor = high + .012;
     const foundation = new THREE.Group();
-    box(foundation, max.x - min.x, floor - low + .03, max.z - min.z, '#b5a182',
-      (min.x + max.x) / 2, low - .03, (min.z + max.z) / 2);
+    box(foundation, max.x - min.x, floor - low + .02, max.z - min.z, '#b5a182',
+      (min.x + max.x) / 2, low - .02, (min.z + max.z) / 2);
     model.position.y = floor;
     model.name = name;
     group.add(foundation, model);
@@ -67,12 +72,12 @@ export function makeTown(surfaceY, pathClearance) {
     const vertices = [];
     const steps = Math.ceil(Math.hypot(endX - startX, endZ - startZ) * 8);
     const angle = Math.atan2(endZ - startZ, endX - startX);
-    const dx = Math.sin(angle) * .19, dz = -Math.cos(angle) * .19;
+    const dx = Math.sin(angle) * (.19 * BUILDING_SCALE), dz = -Math.cos(angle) * (.19 * BUILDING_SCALE);
     for (let i = 0; i < steps; i++) {
       for (const [t, side] of [[i, -1], [i, 1], [i + 1, 1], [i, -1], [i + 1, 1], [i + 1, -1]]) {
         const px = THREE.MathUtils.lerp(startX, endX, t / steps) + dx * side;
         const pz = THREE.MathUtils.lerp(startZ, endZ, t / steps) + dz * side;
-        vertices.push(px, surfaceY(px, pz) + .035, pz);
+        vertices.push(px, surfaceY(px, pz) + .025, pz);
       }
     }
     if (vertices.length) {
