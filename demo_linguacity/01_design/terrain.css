@@ -1,0 +1,49 @@
+.terrain-page .review {
+  position: relative;
+  margin-top: 13px;
+  height: min(80svh, 860px);
+}
+#terrain {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  touch-action: none;
+}
+#terrain:active {
+  cursor: grabbing;
+}
+.terrain-views {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.terrain-controls-overlay {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.terrain-rotate,
+.terrain-zoom {
+  display: flex;
+  gap: 6px;
+}
+.terrain-controls-overlay button {
+  min-width: 42px;
+  min-height: 40px;
+  padding: 4px;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+@media (max-width: 600px) {
+  .terrain-page header {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .terrain-page .review {
+    height: min(72svh, 650px);
+  }
+}

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LinguaCity · Thiết kế Địa hình (01_design)</title>
+  <link rel="stylesheet" href="../preview/styles.css">
+  <link rel="stylesheet" href="terrain.css">
+  <script src="terrain.bundle.js" defer></script>
+</head>
+<body>
+  <main class="terrain-page">
+    <header>
+      <div class="identity">
+        <div>
+          <p>LinguaCity · 01_design (Bước 1)</p>
+          <h1>Duyệt địa hình &amp; Camera 360°</h1>
+        </div>
+      </div>
+      <div class="terrain-views" aria-label="Góc xem địa hình">
+        <button type="button" data-camera="overview" aria-pressed="true">Toàn cảnh</button>
+        <button type="button" data-camera="bank" aria-pressed="false">Ven suối</button>
+        <button type="button" data-camera="rapid" aria-pressed="false">Ghềnh đá</button>
+        <button type="button" data-camera="waterfall" aria-pressed="false">Thác đầu suối</button>
+        <button type="button" data-camera="hill" aria-pressed="false">Đồi ven suối</button>
+        <button type="button" data-camera="slope" aria-pressed="false">Sườn núi</button>
+        <button type="button" data-camera="coast" aria-pressed="false">Vịnh biển</button>
+      </div>
+    </header>
+
+    <section class="review" aria-label="Địa hình 3D">
+      <canvas id="terrain" aria-label="Thung lũng, đồi và suối của LinguaCity"></canvas>
+      <div class="terrain-controls-overlay" aria-label="Điều khiển camera">
+        <div class="terrain-rotate" aria-label="Xoay góc nhìn">
+          <button type="button" id="rotate-left" title="Xoay trái (Q)" aria-label="Xoay trái">⟲</button>
+          <button type="button" id="rotate-right" title="Xoay phải (E)" aria-label="Xoay phải">⟳</button>
+        </div>
+        <div class="terrain-zoom" aria-label="Thu phóng">
+          <button type="button" id="zoom-in" title="Phóng to" aria-label="Phóng to">+</button>
+          <button type="button" id="zoom-out" title="Thu nhỏ" aria-label="Thu nhỏ">−</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p id="status" role="status">Đang tải địa hình…</p>
+    </footer>
+  </main>
+</body>
+</html>
