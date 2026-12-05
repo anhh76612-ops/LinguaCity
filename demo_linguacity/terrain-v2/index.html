@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>LinguaCity · Địa hình v2</title>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; font-family: system-ui, sans-serif; }
+    #viewport { position: fixed; inset: 0; }
+    #viewport canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+    #viewport canvas:active { cursor: grabbing; }
+    .hud {
+      position: fixed; left: 12px; top: 12px; max-width: min(420px, calc(100vw - 24px));
+      padding: 8px 11px; border-radius: 10px; font-size: 13px; line-height: 1.45;
+      background: var(--ui-panel); color: var(--ui-text); border: 1px solid var(--ui-panelBorder);
+      opacity: .94;
+    }
+    .hud h1 { margin: 0 0 4px; font-size: 15px; }
+    .hud p { margin: 0; }
+    .hud a { color: var(--ui-accent); }
+    .hud .views { display: flex; gap: 6px; margin-top: 7px; flex-wrap: wrap; }
+    .hud button {
+      font: inherit; padding: 4px 9px; border-radius: 7px; cursor: pointer;
+      background: var(--ui-panel); color: var(--ui-text); border: 1px solid var(--ui-accent);
+    }
+    #stats { position: fixed; right: 12px; bottom: 12px; padding: 4px 8px; border-radius: 6px; font: 12px ui-monospace, monospace;
+      background: var(--ui-panel); color: var(--ui-text); border: 1px solid var(--ui-panelBorder); }
+    @media (max-width: 600px) { .hud .help { display: none; } }
+  </style>
+  <script src="terrain-v2.bundle.js" defer></script>
+</head>
+<body>
+  <div id="viewport"></div>
+  <section class="hud" aria-label="Điều khiển camera">
+    <h1>Địa hình v2</h1>
+    <p class="help">Chuột trái: kéo bản đồ · Chuột phải (hoặc Shift+kéo): xoay và nghiêng · Lăn chuột: zoom<br>
+      Q/E xoay · R/F nghiêng · WASD di chuyển · Z/X zoom · Cảm ứng: 1 ngón kéo, 2 ngón chụm/vặn/kéo dọc để nghiêng</p>
+    <div class="views"></div>
+    <p class="help"><a href="compare.html">So với ảnh chuẩn</a> · <a href="index.html?view=debug">Xem bố cục thô</a></p>
+  </section>
+  <div id="stats" hidden></div>
+</body>
+</html>

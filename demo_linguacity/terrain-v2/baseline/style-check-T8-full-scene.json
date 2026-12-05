@@ -1,0 +1,5 @@
+{"note":"Sau T6-T8 (vach cot, nuoc, cay) + FOG.nearFactor 0.8 / farFactor 2.6. Thu nghiem anh sang (hemi 1.8, sun 2.0, exposure 0.9) chi doi HS +-0.02 -> khoang cach HS do bang mau (hue 60-90 do, refs am hon 30-60 do va it bao hoa hon), can nguoi dung quyet.","date":"2026-12-03","thresholds":{"hsSimilarity":0.7,"paletteCoverage":0.85},"pass":false,
+"presets":{"overview":{"hsSimilarity":0.538,"paletteCoverage":0.869},"river":{"hsSimilarity":0.584,"paletteCoverage":0.895},"cliffs":{"hsSimilarity":0.652,"paletteCoverage":0.893},"town":{"hsSimilarity":0.58,"paletteCoverage":0.911},"horizontal":{"hsSimilarity":0.497,"paletteCoverage":0.884},"topdown":{"hsSimilarity":0.452,"paletteCoverage":0.952}},
+"histogram12HueBins_pct":{"old2":"1,23,32,9,7,15,12,0,0,0,0,1","old4":"2,59,18,6,4,5,3,2,0,0,0,0","render_overview":"0,21,32,15,4,6,22,0,0,0,0,0","render_river":"0,5,60,21,7,6,0,0,0,0,0,1"},
+"saturation4Bins_pct":{"old2":"31,26,42,1","old4":"42,35,23,0","render_overview":"25,14,36,24","render_river":"15,16,63,6"},
+"counts":{"cliffColumns":588,"talus":209,"trees":"~900","rocks":120,"flowers":260},"drawCallsOverview":"~44"}

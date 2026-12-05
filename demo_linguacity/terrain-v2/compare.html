@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LinguaCity · Địa hình v2 · So với ảnh chuẩn</title>
+  <style>
+    html, body { margin: 0; font-family: system-ui, sans-serif; background: var(--ui-panel); color: var(--ui-text); }
+    main { display: grid; grid-template-columns: 1.6fr 1fr; gap: 12px; padding: 12px; }
+    #render { position: relative; aspect-ratio: 1376 / 768; border-radius: 10px; overflow: hidden; border: 1px solid var(--ui-panelBorder); }
+    #render canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+    .refs { display: grid; gap: 12px; align-content: start; }
+    .refs figure { margin: 0; }
+    .refs img { width: 100%; border-radius: 10px; border: 1px solid var(--ui-panelBorder); display: block; }
+    figcaption { font-size: 12px; margin-top: 3px; }
+    .bar { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; align-items: center; }
+    button { font: inherit; font-size: 13px; padding: 4px 9px; border-radius: 7px; cursor: pointer; background: var(--ui-panel);
+      color: var(--ui-text); border: 1px solid var(--ui-accent); }
+    table { border-collapse: collapse; font-size: 13px; }
+    td, th { padding: 3px 8px; border-bottom: 1px solid var(--ui-panelBorder); text-align: left; }
+    pre { font-size: 11px; max-height: 240px; overflow: auto; }
+    h1 { font-size: 16px; margin: 0 0 4px; }
+    p { font-size: 13px; margin: 0; }
+    a { color: var(--ui-accent); }
+    @media (max-width: 800px) { main { grid-template-columns: 1fr; } }
+  </style>
+  <script src="compare.bundle.js" defer></script>
+</head>
+<body>
+  <main>
+    <section>
+      <h1>Render terrain-v2 so với ảnh chuẩn</h1>
+      <p>Ảnh chuẩn duy nhất là old_2 và old_4 (xem style/STYLE_BIBLE.md). Kéo để xem; chuột phải để xoay.
+        <a href="index.html">Mở bản đầy đủ</a></p>
+      <div class="bar" id="presets"></div>
+      <div id="render"></div>
+      <div class="bar">
+        <button type="button" id="run-check">Chạy style-check (6 góc)</button>
+        <button type="button" id="save-shots">Tải ảnh 6 góc</button>
+      </div>
+      <table id="metrics"></table>
+      <pre id="result"></pre>
+    </section>
+    <section class="refs">
+      <figure><img src="style/refs/ref-valley.webp" alt="Ảnh chuẩn thung lũng sông"><figcaption>Chuẩn: thung lũng sông (ảnh 3)</figcaption></figure>
+    </section>
+  </main>
+</body>
+</html>
