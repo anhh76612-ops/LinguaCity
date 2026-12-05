@@ -1,0 +1,58 @@
+{
+  "source": {
+    "file": "rock.png",
+    "width": 1424,
+    "height": 1090
+  },
+  "measurement": {
+    "k": 8,
+    "sampling": {
+      "method": "deterministic_stratified",
+      "max_pixels": 160000,
+      "sampled_pixels": 160000
+    }
+  },
+  "palette": [
+    {
+      "hex": "#1c1d1d",
+      "coverage": 0.3756,
+      "role": "background"
+    },
+    {
+      "hex": "#27292a",
+      "coverage": 0.1999,
+      "role": "unassigned"
+    },
+    {
+      "hex": "#848470",
+      "coverage": 0.1067,
+      "role": "unassigned"
+    },
+    {
+      "hex": "#3f4130",
+      "coverage": 0.0933,
+      "role": "accent"
+    },
+    {
+      "hex": "#6d6f60",
+      "coverage": 0.0837,
+      "role": "unassigned"
+    },
+    {
+      "hex": "#56594b",
+      "coverage": 0.0617,
+      "role": "unassigned"
+    },
+    {
+      "hex": "#999684",
+      "coverage": 0.0454,
+      "role": "unassigned"
+    },
+    {
+      "hex": "#b2ac99",
+      "coverage": 0.0337,
+      "role": "text"
+    }
+  ],
+  "measured": true
+}

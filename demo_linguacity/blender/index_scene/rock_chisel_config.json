@@ -1,0 +1,17 @@
+{
+ "_note": "rock_chisel: thông số sinh đá khối chẻ (xem rock_chisel.py). Bản thử so với 3 đá Rock_Medium của MegaKit.",
+ "center_h": 0.45,
+ "side_cuts": [7, 11],
+ "side_tilt_deg": [-15, 25],
+ "top_cuts": [2, 5],
+ "top_tilt_deg": [35, 70],
+ "cut_depth": [0.6, 0.9],
+ "chips": [1, 4],
+ "chip_from_h": 0.6,
+ "chip_size": [0.18, 0.35],
+ "bevel_m": 0.05,
+ "bevel_seg": 2,
+ "bevel_angle_deg": 30,
+ "dims": [[2.6, 3.4], [2.3, 3.0], [1.8, 2.4]],
+ "seeds": [11, 23, 37]
+}

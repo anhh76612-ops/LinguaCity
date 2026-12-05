@@ -1,0 +1,16 @@
+{
+ "_note": "Cảnh thử khối đất đá nhô lên (không phải cao nguyên): mép đỉnh elip top_ab, cao h. Phía gentle_dir_deg (90 = +y, phía sau) dốc thoải góc gentle_deg; phía trước gần đứng (lùi setback_m); hai bên chuyển dần (gentle_ramp_deg).",
+ "scene": "OutcropTest", "tag": "to",
+ "seed": 21,
+ "grid_m": 0.5,
+ "flat": {"x": [-45, 45], "y": [-35, 40], "bump_m": 0.08},
+ "outcrop": {
+  "center": [0, 0], "top_ab": [12, 7], "h": 5.0, "setback_m": 0.8,
+  "gentle_dir_deg": 90, "gentle_half_deg": 45, "gentle_ramp_deg": 40, "gentle_deg": 25,
+  "waves": [[0.05, 3, 0.4], [0.03, 5, 1.1]],
+  "n_ang": 360, "face_rows": 12, "top_rows": 10, "dome_m": 0.6, "top_bump_m": 0.12
+ },
+ "colors": {"grass_mid": "v2_grass_mid", "grass_lit": "v2_grass_lit", "grass_pale": "v2_grass_pale", "face": "wc_earth_shade"},
+ "light_preset": "golden",
+ "render": {"res": [1600, 900], "samples": 32}
+}

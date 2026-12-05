@@ -1,0 +1,157 @@
+{
+ "_note": "flatten_wall_tops: vạt phẳng đỉnh vách ngang mặt địa hình + shader mặt ngang thành cỏ. Chạy sau fit_walls_tt2_all.",
+ "scene": "TerrainTest2",
+ "tag": "fwt",
+ "terrain": [
+  "TT_Plateau",
+  "TT_Outcrop"
+ ],
+ "walls": [
+  "FW_Walls",
+  "FW_Walls_O"
+ ],
+ "save_colls": [
+  "TT_Terrain",
+  "FW_Grass",
+  "FW_Grass_O"
+ ],
+ "top_nz": 0.9,
+ "radius_m": 3.0,
+ "offset_m": 0.05,
+ "shader": {
+  "nz_lo": 0.8,
+  "nz_hi": 0.93,
+  "noise_scale": 0.15,
+  "top_a": "wc_earth_shade",
+  "top_b": "wc_earth_lit"
+ },
+ "save_blend": "terrain_test2.blend",
+ "shots_xyz": [
+  [
+   "doc_cat_xien",
+   [
+    2,
+    -14,
+    16
+   ],
+   [
+    20,
+    10,
+    3
+   ],
+   26
+  ],
+  [
+   "doc_cat",
+   [
+    20,
+    -13,
+    8
+   ],
+   [
+    20,
+    10,
+    3
+   ],
+   24
+  ],
+  [
+   "outcrop",
+   [
+    10,
+    -60,
+    18
+   ],
+   [
+    24,
+    -34,
+    3
+   ],
+   30
+  ],
+  [
+   "game",
+   [
+    0,
+    -80,
+    70
+   ],
+   [
+    0,
+    4,
+    2
+   ],
+   30
+  ],
+  [
+   "chop_trai",
+   [
+    21,
+    4,
+    12
+   ],
+   [
+    13,
+    10,
+    7.5
+   ],
+   30
+  ],
+  [
+   "chop_phai",
+   [
+    19,
+    1,
+    12
+   ],
+   [
+    27,
+    5.3,
+    7
+   ],
+   30
+  ]
+ ],
+ "skirt": {
+  "step_m": 0.5,
+  "win_m": 1.0,
+  "crest_band_m": 0.3,
+  "smooth_m": 2.0,
+  "gap_fill_m": 2.0,
+  "lift_m": 0.02,
+  "inner_m": 2.5,
+  "soil_m": [
+   0.35,
+   0.7
+  ],
+  "soil_top": "wc_earth_lit",
+  "soil_bot": "wc_earth_shade",
+  "seed": 5,
+  "jobs": [
+   {
+    "name": "FWT_Cap",
+    "stats": "tt2_stats.json",
+    "toe_key": "toe_xy",
+    "walls": "FW_Walls"
+   },
+   {
+    "name": "FWT_Cap_O",
+    "stats": "tt2_stats.json",
+    "toe_key": "outcrop_xy",
+    "walls": "FW_Walls_O"
+   }
+  ],
+  "cover_frac": 0.5,
+  "ground_back_m": 1.5,
+  "ground_r_m": 1.5,
+  "notch_drop_m": 0.5,
+  "notch_max_w_m": 4.0,
+  "notch_depth_k": 0.5,
+  "notch_depth_max_m": 2.0,
+  "edge_probe_m": [
+   0.15,
+   0.5
+  ],
+  "notch_max_drop_m": 2.0
+ }
+}

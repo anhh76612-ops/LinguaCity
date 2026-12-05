@@ -1,0 +1,150 @@
+{
+ "ref-iso.png": {
+  "cliff_lit (vách trái, mặt sáng)": {
+   "median": "#757874",
+   "clusters": [
+    "#6A6F6D 52%",
+    "#CDAC87 25%",
+    "#A38C74 23%"
+   ]
+  },
+  "cliff_shade (vách khuất)": {
+   "median": "#666D6F",
+   "clusters": [
+    "#5A6265 40%",
+    "#687173 37%",
+    "#73797C 24%"
+   ]
+  },
+  "cliff_cap_grass (mũ cỏ)": {
+   "median": "#8AA842",
+   "clusters": [
+    "#5D7D40 45%",
+    "#A0B547 29%",
+    "#ADC249 26%"
+   ]
+  },
+  "grass_plain (đồng cỏ)": {
+   "median": "#8BA747",
+   "clusters": [
+    "#7B9B44 44%",
+    "#95AE49 31%",
+    "#AFC24E 24%"
+   ]
+  },
+  "grass_far (cỏ xa)": {
+   "median": "#9FB473",
+   "clusters": [
+    "#8CA573 47%",
+    "#CED475 29%",
+    "#ADBD72 24%"
+   ]
+  },
+  "dirt_path (lối đất)": {
+   "median": "#B6B84E",
+   "clusters": [
+    "#AEBB46 44%",
+    "#B6B051 32%",
+    "#DBC271 25%"
+   ]
+  },
+  "sand_beach": {
+   "median": "#BEB175",
+   "clusters": [
+    "#92885F 49%",
+    "#F4D297 32%",
+    "#DEC083 19%"
+   ]
+  },
+  "pine (thông)": {
+   "median": "#2E714D",
+   "clusters": [
+    "#1E6145 48%",
+    "#3C7D51 32%",
+    "#7BA858 21%"
+   ]
+  },
+  "round_tree (cây tròn)": {
+   "median": "#61903A",
+   "clusters": [
+    "#467B2E 51%",
+    "#B4CD53 28%",
+    "#7DA742 21%"
+   ]
+  },
+  "boulder (đá tảng)": {
+   "median": "#B6A88D",
+   "clusters": [
+    "#797E7A 46%",
+    "#CAB993 29%",
+    "#E2D1AF 25%"
+   ]
+  },
+  "water": {
+   "median": "#2F9DB6",
+   "clusters": [
+    "#2899B5 43%",
+    "#329FB9 42%",
+    "#58AAB3 15%"
+   ]
+  }
+ },
+ "ref-old_4.png": {
+  "dry_grass_terraces (cỏ khô)": {
+   "median": "#BBB25A",
+   "clusters": [
+    "#8B824C 38%",
+    "#C9BB60 35%",
+    "#DBC666 27%"
+   ]
+  },
+  "grass_valley": {
+   "median": "#81843F",
+   "clusters": [
+    "#6E6F3E 48%",
+    "#B3B158 26%",
+    "#949657 26%"
+   ]
+  },
+  "rock_peak_lit": {
+   "median": "#7F7E83",
+   "clusters": [
+    "#636E77 52%",
+    "#DCC5A6 25%",
+    "#BDA88E 23%"
+   ]
+  },
+  "rock_wall_shade": {
+   "median": "#8E8458",
+   "clusters": [
+    "#61603F 45%",
+    "#A69965 30%",
+    "#CBB782 25%"
+   ]
+  },
+  "pine_forest": {
+   "median": "#263C2D",
+   "clusters": [
+    "#1E2F22 40%",
+    "#2C4032 40%",
+    "#39533A 20%"
+   ]
+  },
+  "path_dirt": {
+   "median": "#BBA553",
+   "clusters": [
+    "#C1A755 38%",
+    "#AA924A 33%",
+    "#C2AF5C 29%"
+   ]
+  },
+  "haze_horizon": {
+   "median": "#F7E8D3",
+   "clusters": [
+    "#F2E1CC 43%",
+    "#F9EAD8 32%",
+    "#FCF0DD 25%"
+   ]
+  }
+ }
+}

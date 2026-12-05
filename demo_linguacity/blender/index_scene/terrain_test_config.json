@@ -1,0 +1,18 @@
+{
+ "_note": "Địa hình thử để gắn vách: nền phẳng (z=0) + cao nguyên cao plateau_h (bằng mặt đỉnh vách TOP_H). Mép cao nguyên nhìn về -y (cùng hướng mặt trước vách). Đơn vị mét, toạ độ Blender.",
+ "seed": 11,
+ "grid_m": 1.0,
+ "flat": {"x": [-60, 60], "y": [-45, 45], "bump_m": 0.08},
+ "plateau": {
+  "x": [-50, 50],
+  "y_back": 45,
+  "h": 7.9,
+  "setback_m": 1.2,
+  "face_rows": 6,
+  "edge_waves": [[3.0, 55, 0.0], [1.5, 23, 1.0]],
+  "top_bump_m": 0.12
+ },
+ "colors": {"grass_mid": "v2_grass_mid", "grass_lit": "v2_grass_lit", "grass_pale": "v2_grass_pale", "face": "ak_rock_shade", "face_toe": "ak_dirt"},
+ "light_preset": "golden",
+ "render": {"res": [1600, 900], "samples": 32}
+}

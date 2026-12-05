@@ -1,0 +1,175 @@
+{
+ "_note": "fit_walls cho khối đất đá nhô TT_Outcrop trong TerrainTest2 (chạy sau fit_walls_config).",
+ "scene": "TerrainTest2",
+ "stats": "tt2_stats.json",
+ "plateau": "TT_Outcrop",
+ "scheme": "dat",
+ "cap_amt": 0.0,
+ "tag": "fwo",
+ "step_m": 0.5,
+ "probe": {
+  "d_from": -6,
+  "d_to": 22,
+  "dd": 0.25
+ },
+ "steep_deg": 60,
+ "min_run_m": 6,
+ "run_overlap_m": 4.0,
+ "piece_max_m": 25,
+ "gentle_mode": "lean",
+ "lean_rigid": 0.0,
+ "tri_target": 3000,
+ "tier_h_m": 3.0,
+ "tiers_max": 4,
+ "lip_m": 0.6,
+ "face_top_frac": 0.9,
+ "scan_top": 0.93,
+ "smooth_m": 4,
+ "tier_fill": 1.4,
+ "tier_lean_frac": 0.35,
+ "tier_overlap_m": 0.8,
+ "tier_ky_max": 2.5,
+ "sink_m": 0.15,
+ "out_m": 1.0,
+ "deep_m": 1.0,
+ "tier_out_m": 0.3,
+ "lip": {
+  "env_m": 3.0,
+  "crest_min_bins": 3,
+  "notch_min_m": 0.6,
+  "hug_depth_m": 1.2,
+  "hug_back_m": 0.6,
+  "touch_m": -0.4,
+  "gentle_band_m": 3.0,
+  "slot_depth_m": 0.6,
+  "inset_m": 0.35,
+  "front_layer_m": 1.5,
+  "min_d_m": -3.5,
+  "ext_max_m": 3.0,
+  "ext_fade_m": 2.0,
+  "band_m": 5.0,
+  "drop_m": 0.25,
+  "k_in": 1.6,
+  "notch_max_m": 3.5,
+  "notch_color": "wc_earth_mid",
+  "peak_win_m": 1.5,
+  "ramp_m": 4.0,
+  "rise_max_m": 3.0,
+  "gap_fade_m": 2.5,
+  "shift_smooth_it": 4,
+  "sink_below_m": 0.0,
+  "shoulder_m": 1.0,
+  "shoulder_h_m": 0.1,
+  "soil_m": 2.0,
+  "soil_amt": 0.0,
+  "shade_color": "wc_earth_lit",
+  "shade_lift": 1.0
+ },
+ "grass": {
+  "density_per_m2": 0.15,
+  "models": [
+   "Grass_Common_Short"
+  ],
+  "edge_exclude_m": 2.0,
+  "wall_clear_m": 1.0,
+  "cluster_cut": 0.0,
+  "scale": [
+   0.3,
+   0.45
+  ],
+  "seed": 77
+ },
+ "kx": [
+  0.85,
+  1.2
+ ],
+ "ratio": [
+  0.5,
+  1.6
+ ],
+ "seed": 500,
+ "features": [],
+ "shots": [],
+ "build": "terrain_test2.py",
+ "wall_min_deg": 35,
+ "taper_m": 6.0,
+ "taper_min": 0.25,
+ "shots_xyz": [
+  [
+   "truoc",
+   [
+    24,
+    -62,
+    8
+   ],
+   [
+    24,
+    -34,
+    2.5
+   ],
+   28
+  ],
+  [
+   "phai",
+   [
+    50,
+    -52,
+    10
+   ],
+   [
+    28,
+    -34,
+    2.5
+   ],
+   28
+  ],
+  [
+   "trai",
+   [
+    -2,
+    -52,
+    10
+   ],
+   [
+    20,
+    -34,
+    2.5
+   ],
+   28
+  ],
+  [
+   "sau",
+   [
+    30,
+    -8,
+    12
+   ],
+   [
+    24,
+    -30,
+    2
+   ],
+   28
+  ]
+ ],
+ "game_shot": [
+  [
+   10,
+   -80,
+   60
+  ],
+  [
+   14,
+   -12,
+   2
+  ],
+  30
+ ],
+ "save_blend": "terrain_test2.blend",
+ "terrain_coll": "TT_Terrain",
+ "json": "fwo_walls.json",
+ "toe_key": "outcrop_xy",
+ "coll": "FW_Walls_O",
+ "grass_coll": "FW_Grass_O",
+ "name_prefix": "FWO"
+}

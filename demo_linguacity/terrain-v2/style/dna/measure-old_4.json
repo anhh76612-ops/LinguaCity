@@ -1,0 +1,58 @@
+{
+  "source": {
+    "file": "ref-old_4.png",
+    "width": 1376,
+    "height": 768
+  },
+  "measurement": {
+    "k": 8,
+    "sampling": {
+      "method": "deterministic_stratified",
+      "max_pixels": 160000,
+      "sampled_pixels": 160000
+    }
+  },
+  "palette": [
+    {
+      "hex": "#eee7d6",
+      "coverage": 0.1803,
+      "role": "background"
+    },
+    {
+      "hex": "#c1b054",
+      "coverage": 0.151,
+      "role": "accent"
+    },
+    {
+      "hex": "#555a3e",
+      "coverage": 0.145,
+      "role": "unassigned"
+    },
+    {
+      "hex": "#d0bf98",
+      "coverage": 0.1314,
+      "role": "unassigned"
+    },
+    {
+      "hex": "#2f3f25",
+      "coverage": 0.1135,
+      "role": "text"
+    },
+    {
+      "hex": "#71735c",
+      "coverage": 0.1101,
+      "role": "unassigned"
+    },
+    {
+      "hex": "#a19462",
+      "coverage": 0.109,
+      "role": "unassigned"
+    },
+    {
+      "hex": "#80a69e",
+      "coverage": 0.0597,
+      "role": "unassigned"
+    }
+  ],
+  "measured": true
+}

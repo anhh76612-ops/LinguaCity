@@ -1,0 +1,301 @@
+{
+ "_ghi_chu": "Mọi số bố cục của blockout. Toạ độ theo three.js (x, z) như index; Blender = (x, -z).",
+ "seed": 11,
+ "amplify": {
+  "from": 3.0,
+  "to": 9.0,
+  "k": 0.75
+ },
+ "tiers": {
+  "thresholds": [
+   0.4,
+   2.2,
+   4.5,
+   7.5
+  ],
+  "levels": [
+   null,
+   1.0,
+   3.0,
+   5.5,
+   8.5
+  ],
+  "keep_variation": 0.3,
+  "river_protect_m": [
+   2.0,
+   4.5
+  ],
+  "tier_blur": 8,
+  "hard_from_tier": 3,
+  "hard_reach_m": 3.0,
+  "soft_blur": 8
+ },
+ "features": {
+  "bumps": 45,
+  "ridges": 35,
+  "sinks": 15,
+  "target_green": 0.3,
+  "amp_try": [
+   3.2,
+   2.8,
+   2.4,
+   2.0,
+   1.8,
+   1.6,
+   1.4,
+   1.2,
+   1.0
+  ],
+  "feat_blur": 3,
+  "bump_r": [
+   3,
+   6
+  ],
+  "bump_a": [
+   0.3,
+   0.7
+  ],
+  "ridge_len": [
+   4,
+   8
+  ],
+  "ridge_wid": [
+   2,
+   3.5
+  ],
+  "ridge_a": [
+   0.4,
+   0.8
+  ],
+  "sink_r": [
+   2.5,
+   4
+  ],
+  "sink_a": [
+   0.4,
+   0.7
+  ]
+ },
+ "cliffs": {
+  "hero_min_step": 5.5,
+  "med_min_step": 1.2,
+  "hero_width": [
+   3.0,
+   7.0
+  ],
+  "med_width": [
+   3.0,
+   5.0
+  ],
+  "depth": [
+   1.2,
+   2.2
+  ],
+  "top_extra": [
+   -0.4,
+   0.9
+  ],
+  "spacing": 1.0,
+  "path_clear_m": 3.0,
+  "gap_scale_m": 6,
+  "gap_frac": 0.42,
+  "med_max_step": 2.8,
+  "setback_m": [
+   -1.0,
+   1.2
+  ],
+  "soft_ledge": {
+   "probe_m": [
+    2,
+    3.5,
+    5
+   ],
+   "gap_frac": 0.45,
+   "spacing": 1.6
+  }
+ },
+ "paths": [
+  {
+   "name": "duong_chinh",
+   "width": 3.0,
+   "pts": [
+    [
+     38,
+     -30
+    ],
+    [
+     25,
+     -18
+    ],
+    [
+     12,
+     -6
+    ],
+    [
+     3,
+     -4
+    ],
+    [
+     -8,
+     -6
+    ],
+    [
+     -20,
+     -8
+    ],
+    [
+     -32,
+     -6
+    ]
+   ]
+  },
+  {
+   "name": "duong_thac",
+   "width": 2.5,
+   "pts": [
+    [
+     12,
+     -6
+    ],
+    [
+     12,
+     -20
+    ],
+    [
+     7,
+     -30
+    ],
+    [
+     4,
+     -37
+    ]
+   ]
+  },
+  {
+   "name": "duong_tay",
+   "width": 2.5,
+   "pts": [
+    [
+     -32,
+     -6
+    ],
+    [
+     -48,
+     -12
+    ],
+    [
+     -62,
+     -14
+    ]
+   ]
+  },
+  {
+   "name": "duong_bac",
+   "width": 2.5,
+   "pts": [
+    [
+     7,
+     -30
+    ],
+    [
+     1.5,
+     -26
+    ],
+    [
+     -8,
+     -24
+    ],
+    [
+     -20,
+     -20
+    ]
+   ]
+  },
+  {
+   "name": "duong_nam",
+   "width": 2.5,
+   "pts": [
+    [
+     3,
+     -4
+    ],
+    [
+     -2,
+     8
+    ],
+    [
+     -11,
+     10
+    ],
+    [
+     -20,
+     12
+    ]
+   ]
+  }
+ ],
+ "ramp_max_slope": 0.33,
+ "trees": {
+  "clusters": 70,
+  "per_cluster": [
+   4,
+   10
+  ],
+  "pine_h": [
+   6,
+   9
+  ],
+  "round_h": [
+   4,
+   6
+  ],
+  "pine_share_mountain": 0.85,
+  "pine_share_low": 0.35
+ },
+ "zones": {
+  "min_area_m2": 300,
+  "max_count": 4,
+  "access_m": 5.0,
+  "edge_m": 15,
+  "sites": [
+   [
+    22.8,
+    -44.3,
+    12
+   ],
+   [
+    -53.5,
+    -39.8,
+    11
+   ],
+   [
+    1.6,
+    0.5,
+    9
+   ]
+  ]
+ },
+ "cameras": {
+  "game": {
+   "elev_deg": 50,
+   "azim_deg": 215,
+   "dist": 48,
+   "lens": 35
+  },
+  "human": {
+   "dist": 14,
+   "eye": 1.7,
+   "lens": 28
+  },
+  "plan": {
+   "ortho_scale": 168
+  }
+ },
+ "render": {
+  "res": [
+   1280,
+   800
+  ],
+  "pct": 75
+ }
+}

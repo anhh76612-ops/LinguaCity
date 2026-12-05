@@ -1,0 +1,58 @@
+{
+  "source": {
+    "file": "substance-kit-frame.png",
+    "width": 1836,
+    "height": 936
+  },
+  "measurement": {
+    "k": 8,
+    "sampling": {
+      "method": "deterministic_stratified",
+      "max_pixels": 160000,
+      "sampled_pixels": 160000
+    }
+  },
+  "palette": [
+    {
+      "hex": "#83b0c1",
+      "coverage": 0.233,
+      "role": "background"
+    },
+    {
+      "hex": "#615d3a",
+      "coverage": 0.1678,
+      "role": "unassigned"
+    },
+    {
+      "hex": "#48a1c5",
+      "coverage": 0.136,
+      "role": "unassigned"
+    },
+    {
+      "hex": "#b8b189",
+      "coverage": 0.1346,
+      "role": "unassigned"
+    },
+    {
+      "hex": "#969059",
+      "coverage": 0.1232,
+      "role": "accent"
+    },
+    {
+      "hex": "#383e28",
+      "coverage": 0.1091,
+      "role": "text"
+    },
+    {
+      "hex": "#546f64",
+      "coverage": 0.0873,
+      "role": "unassigned"
+    },
+    {
+      "hex": "#f6f7f8",
+      "coverage": 0.009,
+      "role": "unassigned"
+    }
+  ],
+  "measured": true
+}

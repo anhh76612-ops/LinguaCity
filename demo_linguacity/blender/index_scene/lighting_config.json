@@ -1,0 +1,67 @@
+{
+ "_note": "Góc nắng sun_from_deg đo trên mặt phẳng three.js (x, z): 0 = +x, 90 = +z, 240 = từ phía bắc lệch tây. Sương = THREE.Fog (tuyến tính): fade = clamp((d-near)/(far-near)); far suy ra để fade(ref_dist_m) = target_fade; ref_dist_m null = script tự đo khoảng cách camera overview tới núi xa (phân vị far_mountain_dist_pct của các đỉnh cao nhất).",
+ "presets": {
+  "golden": {
+   "sun_from_deg": 240,
+   "sun_elev_deg": 22,
+   "sun_color": "lt_sun_golden",
+   "sun_energy": 5.0,
+   "sun_angle_deg": 3.0,
+   "sky_horizon": "lt_sky_horizon",
+   "sky_top": "lt_sky_top",
+   "sky_strength": 0.55,
+   "fog": {
+    "color": "lt_fog",
+    "target_fade": 0.72,
+    "ref_dist_m": null,
+    "near_m": 85
+   },
+   "exposure": -0.1,
+   "look": "Medium High Contrast",
+   "sky_view_strength": 1.0
+  },
+  "day": {
+   "sun_from_deg": 240,
+   "sun_elev_deg": 52,
+   "sun_color": "lt_sun_day",
+   "sun_energy": 5.0,
+   "sun_angle_deg": 1.8,
+   "sky_horizon": "lt_sky_horizon",
+   "sky_top": "lt_sky_top",
+   "sky_strength": 0.6,
+   "fog": {
+    "color": "lt_fog",
+    "target_fade": 0.66,
+    "ref_dist_m": null,
+    "near_m": 95
+   },
+   "exposure": -0.55,
+   "look": "Base Contrast",
+   "sky_view_strength": 1.0
+  }
+ },
+ "materials": {
+  "clay": "lt_clay",
+  "water": "v2_water",
+  "tree": "lt_tree",
+  "roughness": 0.9,
+  "water_roughness": 0.5
+ },
+ "far_mountain_top_pct": 15,
+ "views": [
+  "overview",
+  "river",
+  "cliffs",
+  "game"
+ ],
+ "render": {
+  "res": [
+   1280,
+   800
+  ],
+  "pct": 75,
+  "samples": 48
+ },
+ "shadow_floor": 0.15,
+ "far_mountain_dist_pct": 99
+}

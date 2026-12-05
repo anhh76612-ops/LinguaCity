@@ -1,0 +1,84 @@
+{
+ "_note": "Địa hình thử 2 cho vách linh hoạt: một cao nguyên có đủ các kiểu mặt đứng: thẳng, nhô ra (bumps amp < 0), lõm vào (amp > 0), cao thấp khác nhau (h_var), và đoạn dốc thoải (gentle: x0, x1, ramp, góc độ). Mặt vách nhìn về -y. ramps: con dốc cắt vào cao nguyên (x0, x1, chuyển x, góc độ) xuống nền phẳng; outcrop: khối đất đá nhô trên nền phẳng (đứng phía -y, thoải phía +y).",
+ "scene": "TerrainTest2",
+ "tag": "tt2",
+ "blend": "terrain_test2.blend",
+ "seed": 12,
+ "grid_m": 0.5,
+ "flat": {
+  "x": [
+   -80,
+   80
+  ],
+  "y": [
+   -50,
+   50
+  ],
+  "bump_m": 0.08
+ },
+ "plateau": {
+  "x": [
+   -68,
+   68
+  ],
+  "y_back": 50,
+  "h": 8.0,
+  "setback_m": 1.2,
+  "face_rows": 10,
+  "edge_waves": [
+   [
+    1.2,
+    37,
+    0.5
+   ]
+  ],
+  "bumps": [
+   [
+    -38,
+    7,
+    -7.0
+   ],
+   [
+    2,
+    6,
+    7.0
+   ]
+  ],
+  "h_var": [
+   [
+    -12,
+    9,
+    -3.0
+   ],
+   [
+    -58,
+    9,
+    1.5
+   ]
+  ],
+  "gentle": [
+   [
+    32,
+    80,
+    6,
+    35
+   ]
+  ],
+  "top_bump_m": 0.12
+ },
+ "colors": {
+  "grass_mid": "v2_grass_mid",
+  "grass_lit": "v2_grass_lit",
+  "grass_pale": "v2_grass_pale",
+  "face": "wc_earth_shade",
+  "face_toe": "wc_earth_shade"
+ },
+ "light_preset": "golden",
+ "render": {
+  "res": [
+   1600,
+   900
+  ],
+  "samples": 32
+ }
+}
