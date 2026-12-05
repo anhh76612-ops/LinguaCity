@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LinguaCity · Demo 2 · Bản đồ stylized</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.bundle.js" defer></script>
+</head>
+<body>
+  <canvas id="view" aria-label="Bản đồ 3D thung lũng"></canvas>
+
+  <header class="toolbar">
+    <nav class="group" aria-label="Góc nhìn">
+      <button type="button" data-preset="overview" aria-pressed="true">Toàn cảnh</button>
+      <button type="button" data-preset="slope" aria-pressed="false">Sườn núi tây</button>
+      <button type="button" data-preset="bank" aria-pressed="false">Vách ven suối</button>
+      <button type="button" data-preset="hill" aria-pressed="false">Đồi ven suối</button>
+      <button type="button" data-preset="waterfall" aria-pressed="false">Thác đầu suối</button>
+      <button type="button" data-preset="coast" aria-pressed="false">Vịnh biển</button>
+    </nav>
+    <div class="group" aria-label="Camera">
+      <button type="button" id="rotate-left" title="Xoay trái (Q)">⟲</button>
+      <button type="button" id="rotate-right" title="Xoay phải (E)">⟳</button>
+      <button type="button" id="zoom-out" title="Thu nhỏ (−)">−</button>
+      <button type="button" id="zoom-in" title="Phóng to (+)">+</button>
+    </div>
+    <div class="group" aria-label="Cọ chỉnh đất">
+      <button type="button" data-tool="view" aria-pressed="true" title="Xem và kéo bản đồ">Xem</button>
+      <button type="button" data-tool="raise" aria-pressed="false">Nâng</button>
+      <button type="button" data-tool="lower" aria-pressed="false">Hạ</button>
+      <button type="button" data-tool="flatten" aria-pressed="false">Làm phẳng</button>
+      <button type="button" data-tool="smooth" aria-pressed="false">Làm mượt</button>
+      <button type="button" id="undo" title="Hoàn tác (Ctrl+Z)">↶</button>
+      <button type="button" id="redo" title="Làm lại (Ctrl+Y)">↷</button>
+    </div>
+    <div class="group">
+      <button type="button" id="toggle-tune" aria-pressed="false">Chỉnh thông số</button>
+      <label class="field">Lớp xem
+        <select id="view-mode"><option value="normal">Bình thường</option><option value="slope">4 dạng: cỏ / sườn đất / vách đất / vách đá</option></select>
+      </label>
+      <button type="button" id="export-glb" title="Tải bản đồ hiện tại để mở trong Blender">Xuất .glb</button>
+    </div>
+  </header>
+
+  <p class="hint">Kéo chuột trái: dịch · Kéo chuột phải hoặc Shift + kéo: xoay, ngẩng · Cuộn: zoom · Q/E xoay · R/F ngẩng</p>
+  <p id="status" class="status" role="status" aria-live="polite">Đang dựng bản đồ…</p>
+  <p id="debug" class="debug" hidden></p>
+  <img id="sheet" class="sheet" alt="Tờ ảnh 26 góc chụp" hidden>
+</body>
+</html>
