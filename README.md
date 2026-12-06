@@ -32,6 +32,7 @@ và cô thư ký Mai sẽ dẫn bạn đi từ lô đất trống đầu tiên.
 
 - [Tính năng](#-tính-năng)
 - [Kiến trúc](#-kiến-trúc)
+- [Thử nghiệm địa hình 3D](#-thử-nghiệm-địa-hình-3d)
 - [Công nghệ](#-công-nghệ)
 - [Cấu trúc thư mục](#-cấu-trúc-thư-mục)
 - [Bắt đầu nhanh](#-bắt-đầu-nhanh)
@@ -102,6 +103,19 @@ flowchart LR
 
 ---
 
+## 🏞️ Thử nghiệm địa hình 3D
+
+Ngoài `city-web/` được dùng làm City View trong ứng dụng, repository còn có hai prototype riêng để thử nghiệm hướng thiết kế bản đồ và công cụ địa hình. Đây là **các nhánh thử nghiệm**, chưa phải các tính năng đã tích hợp vào ứng dụng Android.
+
+| Prototype | Mục tiêu | Tài liệu |
+| --- | --- | --- |
+| `demo_linguacity/` | Thử nghiệm bản đồ thị trấn, terrain preview, quy hoạch, vẽ đường, san nền và tương tác đặt công trình | [Demo 1 README](demo_linguacity/README.md) |
+| `demo_linguacity_2/` | Thử nghiệm terrain stylized dựa trên heightfield, chunked mesh, phân loại sườn dốc/vách, brush editing và trao đổi GLB với Blender | [Demo 2 README](demo_linguacity_2/README.md) |
+
+Demo 2 đang được phát triển độc lập với `city-web/`. Các thuật toán hoặc giao diện ở hai prototype không tự động trở thành một phần của bản đồ trong ứng dụng; việc tích hợp cần được đánh giá và thực hiện riêng.
+
+---
+
 ## 🛠 Công nghệ
 
 | Phần | Công nghệ |
@@ -134,7 +148,9 @@ LinguaCity/
 │       ├── domain/          model, UseCase, interface Repository
 │       ├── data/            Retrofit API, Room (DAO, entity), mapper, Repository
 │       └── di/              module Hilt
-├── city-web/                Bản đồ thành phố 3D (Three.js) — xem city-web/README.md
+├── city-web/                Bản đồ thành phố 3D tích hợp trong app — xem city-web/README.md
+├── demo_linguacity/          Prototype thị trấn, địa hình, vẽ đường và đặt công trình
+├── demo_linguacity_2/        Prototype địa hình stylized và công cụ chỉnh terrain
 ├── database/
 │   ├── migration/           V001 → V005 (chạy theo thứ tự)
 │   └── seed/                housing_level1.py — sinh phần seed của V003
